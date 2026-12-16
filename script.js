@@ -2,6 +2,7 @@ const WORDS_FILE = "words.txt";
 
 const countSlider = document.getElementById("word-count");
 const countValue = document.getElementById("count-value");
+const countMax = document.getElementById("count-max");
 const availableCount = document.getElementById("available-count");
 const generateBtn = document.getElementById("generate-btn");
 const againBtn = document.getElementById("again-btn");
@@ -24,15 +25,28 @@ function updateSliderBackground() {
   const min = Number(countSlider.min);
   const max = Number(countSlider.max);
   const value = Number(countSlider.value);
-  const percentage = ((value - min) / (max - min)) * 100;
+  const percentage = max > min ? ((value - min) / (max - min)) * 100 : 0;
   countSlider.style.background =
     `linear-gradient(to right, var(--accent) 0%, var(--accent) ${percentage}%, #39465b ${percentage}%, #39465b 100%)`;
 }
 
 function updateCount() {
   countValue.value = countSlider.value;
-  countValue.textContent = countSlider.value;
   updateSliderBackground();
+}
+
+function setCountMax(max) {
+  countSlider.max = countValue.max = String(max);
+  countMax.textContent = max === 1 ? "1 word" : `${max.toLocaleString()} words`;
+  updateCount();
+}
+
+function commitCount() {
+  const value = countValue.valueAsNumber;
+  if (Number.isFinite(value)) {
+    countSlider.value = String(Math.round(value));
+  }
+  updateCount();
 }
 
 function renderWords(words) {
@@ -62,6 +76,7 @@ function renderWords(words) {
 }
 
 function generateWords() {
+  commitCount();
   if (allWords.length === 0) {
     setMessage("No words found. Add your vocabulary to words.txt, one word per line.", "error");
     return;
@@ -136,17 +151,13 @@ async function loadWords() {
 
     if (allWords.length === 0) {
       availableCount.textContent = "0 words loaded";
-      countSlider.max = "1";
-      countSlider.value = "1";
-      updateCount();
+      setCountMax(1);
       setMessage("Your words.txt file is empty. Add one word per line, then refresh this page.", "error");
       return;
     }
 
     availableCount.textContent = `${allWords.length.toLocaleString()} words available`;
-    countSlider.max = String(Math.min(allWords.length, 3000));
-    countSlider.value = String(Math.min(10, allWords.length));
-    updateCount();
+    setCountMax(Math.min(allWords.length, 3000));
     setMessage(`Ready! ${allWords.length.toLocaleString()} unique words loaded.`, "success");
     generateWords();
   } catch (error) {
@@ -156,6 +167,16 @@ async function loadWords() {
 }
 
 countSlider.addEventListener("input", updateCount);
+countValue.addEventListener("input", () => {
+  if (countValue.value !== "" && countValue.validity.valid) {
+    countSlider.value = countValue.value;
+    updateSliderBackground();
+  }
+});
+countValue.addEventListener("blur", commitCount);
+countValue.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") countValue.blur();
+});
 generateBtn.addEventListener("click", generateWords);
 againBtn.addEventListener("click", generateWords);
 copyBtn.addEventListener("click", copyWords);

@@ -35,11 +35,11 @@
       </div>
 
       <div class="control-row">
-        <label for="word-count">How many words?</label>
-        <output id="count-value" for="word-count">10</output>
+        <label for="count-value">How many words?</label>
+        <input id="count-value" type="number" inputmode="numeric" min="1" max="100" value="10" step="1">
       </div>
-      <input id="word-count" type="range" min="1" max="100" value="10" step="1">
-      <div class="range-labels"><span>1 word</span><span>100 words</span></div>
+      <input id="word-count" type="range" aria-label="Adjust word count" min="1" max="100" value="10" step="1">
+      <div class="range-labels"><span>1 word</span><span id="count-max">100 words</span></div>
 
       <button id="generate-btn" class="generate-btn" type="button">
         <span>Generate words</span>
