@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Generate random English words and build your vocabulary.">
+  <title>WordSpark — Random Word Generator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="WordSpark home">
+        <span class="brand-mark">W</span>
+        <span>Word<span class="brand-accent">Spark</span></span>
+      </a>
+      <span class="top-note"><span class="status-dot"></span> Your daily vocabulary boost</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">A LITTLE WORD POWER</p>
+      <h1>Find your next<br><span>favorite word.</span></h1>
+      <p class="hero-copy">Discover something new, one random word at a time. Choose how many words you need and let curiosity take over.</p>
+    </section>
+
+    <section class="generator-card" aria-labelledby="generator-title">
+      <div class="card-heading">
+        <div>
+          <p class="section-kicker">WORD GENERATOR</p>
+          <h2 id="generator-title">Make a new list</h2>
+        </div>
+        <span class="word-count-badge" id="available-count">Loading words…</span>
+      </div>
+
+      <div class="control-row">
+        <label for="word-count">How many words?</label>
+        <output id="count-value" for="word-count">10</output>
+      </div>
+      <input id="word-count" type="range" min="1" max="100" value="10" step="1">
+      <div class="range-labels"><span>1 word</span><span>100 words</span></div>
+
+      <button id="generate-btn" class="generate-btn" type="button">
+        <span>Generate words</span>
+        <span class="button-arrow" aria-hidden="true">↗</span>
+      </button>
+
+      <div id="message" class="message" role="status" aria-live="polite">
+        Add your word list to <code>words.txt</code> to get started.
+      </div>
+
+      <div class="results-heading">
+        <div>
+          <p class="section-kicker">YOUR SELECTION</p>
+          <h3>Generated words <span id="result-total">(0)</span></h3>
+        </div>
+        <div class="result-actions">
+          <button id="copy-btn" class="secondary-btn" type="button" disabled>Copy</button>
+          <button id="download-btn" class="secondary-btn" type="button" disabled>Download</button>
+        </div>
+      </div>
+
+      <ol id="word-list" class="word-list">
+        <li class="empty-state">Your words will appear here.</li>
+      </ol>
+
+      <div class="bottom-actions">
+        <span id="selection-hint">No words generated yet</span>
+        <button id="again-btn" class="text-btn" type="button" disabled>↻ Generate again</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Made for curious minds.</span>
+      <span>Keep learning, one word at a time ✦</span>
+    </footer>
+  </main>
+</body>
+</html>
