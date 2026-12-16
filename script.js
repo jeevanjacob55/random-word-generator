@@ -98,6 +98,7 @@ function generateWords() {
   selectedWords = shuffled.slice(0, requestedCount);
   renderWords(selectedWords);
   setMessage("Fresh words, just for you. Keep exploring!", "success");
+  clearSentenceBox();
 }
 
 async function copyWords() {
@@ -184,3 +185,32 @@ downloadBtn.addEventListener("click", downloadWords);
 
 updateCount();
 loadWords();
+
+
+// Sentence Practice
+
+const sentenceInput = document.getElementById("sentence-input");
+const clearTextBtn = document.getElementById("clear-text-btn");
+const writingWordCount = document.getElementById("writing-word-count");
+
+// Update word count while typing
+sentenceInput.addEventListener("input", () => {
+  const text = sentenceInput.value.trim();
+
+  const count = text === "" ? 0 : text.split(/\s+/).length;
+
+  writingWordCount.textContent =
+    `${count} ${count === 1 ? "word" : "words"}`;
+});
+
+// Clear button
+clearTextBtn.addEventListener("click", () => {
+  clearSentenceBox();
+  sentenceInput.focus();
+});
+
+// Function to reset writing area
+function clearSentenceBox() {
+  sentenceInput.value = "";
+  writingWordCount.textContent = "0 words";
+}
